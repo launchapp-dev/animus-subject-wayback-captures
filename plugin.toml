@@ -1,0 +1,79 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-wayback-captures"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Internet Archive Wayback Machine CDX capture subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-wayback-captures"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "wayback.capture/list",
+  "wayback.capture/get",
+  "wayback.capture/schema",
+  "health/check",
+]
+subject_kinds = ["wayback.capture"]
+
+[[env]]
+key = "WAYBACK_CDX_API_URL"
+description = "Optional Wayback CDX API URL. Defaults to https://web.archive.org/cdx/search/cdx."
+required = false
+
+[[env]]
+key = "WAYBACK_WEB_URL"
+description = "Optional Wayback web base URL. Defaults to https://web.archive.org."
+required = false
+
+[[env]]
+key = "WAYBACK_TARGET_URL"
+description = "Target URL or host query. Defaults to example.com."
+required = false
+
+[[env]]
+key = "WAYBACK_MATCH_TYPE"
+description = "Optional CDX match type such as exact, prefix, host, or domain."
+required = false
+
+[[env]]
+key = "WAYBACK_FROM"
+description = "Optional CDX start timestamp, such as 20240101 or 20240101000000."
+required = false
+
+[[env]]
+key = "WAYBACK_TO"
+description = "Optional CDX end timestamp, such as 20241231 or 20241231235959."
+required = false
+
+[[env]]
+key = "WAYBACK_STATUS_CODE"
+description = "Optional status code filter. Defaults to 200; set to all to disable."
+required = false
+
+[[env]]
+key = "WAYBACK_MIME_TYPE"
+description = "Optional MIME type filter such as text/html; set to all to disable."
+required = false
+
+[[env]]
+key = "WAYBACK_QUERY"
+description = "Optional local text query applied to capture metadata."
+required = false
+
+[[env]]
+key = "WAYBACK_COLLAPSE_DIGEST"
+description = "Set to false to keep duplicate capture digests. Defaults to true."
+required = false
+
+[[env]]
+key = "WAYBACK_LIMIT"
+description = "Optional list page size from 1 to 500. Defaults to 100."
+required = false
